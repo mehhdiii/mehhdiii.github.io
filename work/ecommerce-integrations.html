@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-commerce Integrations Case Study — Mehdi Khorasani</title>
+  <meta name="description" content="Case study: event-driven e-commerce integrations for a retail SaaS on serverless AWS — NestJS, Lambda, SNS/SQS, DynamoDB, Cognito, OAuth 2.0 and Cube.js.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0f14'/><text x='5' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%234fd1c5'>mk</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="container">
+    <a class="logo" href="../index.html">mehdi<span>.</span>khorasani</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../index.html#work">Work</a><a href="../index.html#services">Services</a><a href="../index.html#packages">Packages</a><a href="../index.html#about">About</a>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" type="button" aria-label="Toggle theme">☀</button>
+      <a class="btn btn-primary" href="../index.html#contact">Book a call</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="case-hero">
+  <div class="container">
+    <a class="back" href="../index.html#work">← All work</a>
+    <span class="eyebrow">Case study · Backend · AWS · Retail SaaS</span>
+    <h1>Event-driven e-commerce integrations on serverless AWS</h1>
+    <p class="lead">Connecting third-party e-commerce platforms to POS, inventory, stock control and reporting for a fast-growing retail SaaS.</p>
+    <div class="case-meta">
+      <div><span>Company</span>Rewaa Technologies (Saudi Arabia)</div>
+      <div><span>My role</span>Software engineer · led e-commerce integrations</div>
+      <div><span>Stack</span>NestJS · Lambda · SNS/SQS · DynamoDB · Angular</div>
+    </div>
+  </div>
+</section>
+
+<section class="case-body">
+  <div class="container">
+    <figure class="figure">
+      <svg class="diagram" viewBox="0 0 760 260" role="img" aria-label="Architecture diagram: external e-commerce platforms call API Gateway and AWS Lambda functions written in NestJS, secured by Cognito and an OAuth 2.0 server; events are published to SNS and fanned out to SQS queues consumed by POS, inventory and reporting services; reporting uses MySQL and Cube.js; monitoring with Datadog and CloudWatch.">
+        <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="box" x="10" y="102" width="130" height="56" rx="10"/><text x="75" y="126" text-anchor="middle">E-commerce</text><text class="sub" x="75" y="143" text-anchor="middle">platforms</text>
+        <rect class="box a" x="170" y="102" width="140" height="56" rx="10"/><text x="240" y="126" text-anchor="middle">API GW + Lambda</text><text class="sub" x="240" y="143" text-anchor="middle">NestJS · OAuth 2.0</text>
+        <rect class="box" x="170" y="20" width="140" height="44" rx="10"/><text x="240" y="47" text-anchor="middle">Cognito</text>
+        <rect class="box a" x="340" y="102" width="110" height="56" rx="10"/><text x="395" y="126" text-anchor="middle">SNS</text><text class="sub" x="395" y="143" text-anchor="middle">fan-out → SQS</text>
+        <rect class="box" x="490" y="20" width="120" height="48" rx="10"/><text x="550" y="49" text-anchor="middle">POS</text>
+        <rect class="box" x="490" y="106" width="120" height="48" rx="10"/><text x="550" y="135" text-anchor="middle">Inventory</text>
+        <rect class="box" x="490" y="192" width="120" height="48" rx="10"/><text x="550" y="221" text-anchor="middle">Reporting</text>
+        <rect class="box a" x="636" y="192" width="114" height="48" rx="10"/><text x="693" y="213" text-anchor="middle">MySQL</text><text class="sub" x="693" y="229" text-anchor="middle">+ Cube.js</text>
+        <path class="line" d="M140 130 H168"/><path class="line" d="M240 100 V66"/><path class="line" d="M310 130 H338"/>
+        <path class="line" d="M450 118 L488 46"/><path class="line" d="M450 130 H488"/><path class="line" d="M450 142 L488 214"/>
+        <path class="line" d="M610 216 H634"/>
+        <text class="sub" x="680" y="60" text-anchor="middle">Datadog</text><text class="sub" x="680" y="76" text-anchor="middle">CloudWatch</text>
+      </svg>
+      <figcaption>fig. 1: integration architecture (simplified)</figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2>Context</h2>
+      <p>A retail management SaaS serving merchants with POS, inventory and reporting needed their customers' online stores to stay in sync with everything else: orders, stock and reports, across many independent services and teams.</p>
+
+      <h2>What I built</h2>
+      <ul>
+        <li><strong>Led integration of third-party e-commerce platforms</strong> across POS, inventory, stock control and reporting.</li>
+        <li><strong>NestJS services on serverless AWS:</strong> Lambda, API Gateway, DynamoDB, S3, CloudFront and Cognito.</li>
+        <li><strong>Event-driven flows</strong> across microservices with SNS / SQS.</li>
+        <li><strong>An OAuth 2.0 authorisation server</strong> and feature flags for safe rollouts.</li>
+        <li><strong>Analytics and reporting</strong> with MySQL and Cube.js; production debugging with Datadog and CloudWatch telemetry.</li>
+        <li><strong>Angular frontend work</strong> focused on bundle performance and reusable components.</li>
+        <li>Worked in large agile teams with DDD, TDD (Jest), pair programming, monorepos and custom npm packages.</li>
+      </ul>
+
+      <h2>Result</h2>
+      <div class="result-box"><p><span class="placeholder">[[e.g. number of platforms integrated, merchants or orders affected, or a performance gain]]</span></p></div>
+
+      <div class="badges" style="margin-top:28px"><span class="badge">NestJS</span><span class="badge">TypeScript</span><span class="badge">TypeORM</span><span class="badge">MySQL</span><span class="badge">AWS Lambda</span><span class="badge">API Gateway</span><span class="badge">SNS/SQS</span><span class="badge">DynamoDB</span><span class="badge">Cognito</span><span class="badge">Cube.js</span><span class="badge">Datadog</span><span class="badge">Angular</span><span class="badge">Jest</span></div>
+
+      <div class="next-case">
+        <a href="spot-accessibility.html">← Spot accessibility</a>
+        <a href="humrahe.html">Next: Humrahe →</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="container"><span>Mehdi Raza Khorasani · Genoa, Italy · © <span data-year>2026</span></span><nav aria-label="Social"><a href="https://github.com/mehhdiii">GitHub</a><a href="https://www.linkedin.com/in/mehdi-khorasani/">LinkedIn</a></nav></div></footer>
+<script src="../main.js"></script>
+</body>
+</html>

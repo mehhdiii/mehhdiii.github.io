@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mehdi Khorasani — Backend, Cloud & ROS 2 Robotics Engineer</title>
+  <meta name="description" content="Freelance backend and cloud engineer (NestJS, .NET, AWS, Azure, Kubernetes) with an MSc in Robotics. I build production APIs, event-driven systems and ROS 2 robot software — from simulation to hardware to the cloud.">
+  <meta property="og:title" content="Mehdi Khorasani — Backend, Cloud & ROS 2 Robotics Engineer">
+  <meta property="og:description" content="Production backends on AWS & Azure, and ROS 2 robotics from simulation to hardware to the cloud.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0f14'/><text x='5' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%234fd1c5'>mk</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container">
+    <a class="logo" href="#top">mehdi<span>.</span>khorasani</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" type="button" aria-label="Toggle theme">☀</button>
+      <!-- TODO: replace with your Calendly link -->
+      <a class="btn btn-primary" href="#contact">Book a call</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="container">
+    <span class="eyebrow">Backend · Cloud · Robotics — Genoa, working remotely</span>
+    <h1>Backend &amp; <span class="hl">cloud</span> engineer<br>who also builds <span class="hl-2">robots</span>.</h1>
+    <p class="lead">I design and ship production backends on AWS and Azure — and bring the same engineering discipline to ROS&nbsp;2 robotics, from simulation to hardware to the cloud.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#contact">Book a 20-min call</a>
+      <a class="btn" href="#work">See my work →</a>
+    </div>
+
+    <div class="lane-toggle" role="group" aria-label="Show me first">
+      <span>I need a</span>
+      <button type="button" data-lane="cloud" aria-pressed="false">Backend / cloud engineer</button>
+      <button type="button" data-lane="robotics" aria-pressed="false">Robotics / ROS 2 engineer</button>
+    </div>
+
+    <div class="term" aria-hidden="true">
+      <div class="term-bar"><i></i><i></i><i></i></div>
+<pre><span class="c">$</span> <span class="t">kubectl get deploy -n emissions</span>
+connector-rabbitmq   3/3   Running   <span class="c">✓ QoS ok</span>
+api-timescale        2/2   Running   <span class="c">✓</span>
+grafana              1/1   Running   <span class="c">✓</span>
+<span class="r">$</span> <span class="t">ros2 launch stair_inspection spot_bringup.launch.py</span>
+[spot] point cloud → db → stair_det   <span class="r">✓ 10–15 mm target</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats" aria-label="Highlights">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat"><b>4+ years</b><span>shipping production software</span></div>
+      <div class="stat"><b>4 countries</b><span>energy, retail &amp; e-commerce clients — DE, IT, SA, UK</span></div>
+      <div class="stat"><b>2 IEEE papers</b><span>autonomous UAV exploration (ROBIO, ICRCV 2022)</span></div>
+      <div class="stat"><b>MSc Robotics</b><span>University of Genoa · BSc EE, Habib University</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section id="work">
+  <div class="container">
+    <span class="eyebrow">Selected work</span>
+    <h2>Systems I've shipped</h2>
+    <p class="section-intro">Enterprise backends, cloud infrastructure and robots in the real world. Each case study shows the architecture, what I built and what came out of it.</p>
+
+    <div class="grid grid-2">
+      <!-- 1 -->
+      <article class="card work-card" data-lane="cloud">
+        <div class="work-visual">
+          <svg class="diagram" viewBox="0 0 440 180" role="img" aria-label="Architecture: energy systems to RabbitMQ to connector to TimescaleDB to Grafana and Microsoft Sustainability Manager">
+            <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+            <rect class="box" x="6" y="68" width="88" height="44" rx="8"/><text x="50" y="88" text-anchor="middle">Energy</text><text class="sub" x="50" y="102" text-anchor="middle">systems</text>
+            <rect class="box a" x="120" y="68" width="88" height="44" rx="8"/><text x="164" y="88" text-anchor="middle">RabbitMQ</text><text class="sub" x="164" y="102" text-anchor="middle">connector · QoS</text>
+            <rect class="box" x="234" y="68" width="88" height="44" rx="8"/><text x="278" y="88" text-anchor="middle">C# API</text><text class="sub" x="278" y="102" text-anchor="middle">TimescaleDB</text>
+            <rect class="box a" x="346" y="20" width="88" height="44" rx="8"/><text x="390" y="40" text-anchor="middle">Grafana</text><text class="sub" x="390" y="54" text-anchor="middle">live</text>
+            <rect class="box a" x="346" y="116" width="88" height="44" rx="8"/><text x="390" y="136" text-anchor="middle">MS Sust.</text><text class="sub" x="390" y="150" text-anchor="middle">Manager</text>
+            <path class="line" d="M94 90 H118"/><path class="line" d="M208 90 H232"/>
+            <path class="line" d="M322 82 L344 50"/><path class="line" d="M322 98 L344 130"/>
+            <text class="sub" x="164" y="160" text-anchor="middle">k8s · Helm · AWS</text>
+          </svg>
+        </div>
+        <div class="work-body">
+          <span class="tag">Backend · Cloud · Energy</span>
+          <h3>Real-time carbon-emission tracking for industrial energy systems</h3>
+          <p>Integrated Microsoft Sustainability Manager with a global automation company's energy platform, with a RabbitMQ connector, a TimescaleDB backend and live Grafana dashboards on Kubernetes.</p>
+          <div class="badges"><span class="badge">C#</span><span class="badge">RabbitMQ</span><span class="badge">TimescaleDB</span><span class="badge">Grafana</span><span class="badge">Kubernetes</span><span class="badge">Helm</span><span class="badge">AWS</span></div>
+          <a class="more" href="work/emissions-tracking.html">Read case study →</a>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="card work-card" data-lane="robotics">
+        <div class="work-visual">
+          <svg class="diagram" viewBox="0 0 440 180" role="img" aria-label="Pipeline: Spot robot and simulator to ROS 2 to database to stair detection to compliance report">
+            <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+            <rect class="box r" x="6" y="20" width="92" height="44" rx="8"/><text x="52" y="40" text-anchor="middle">Spot</text><text class="sub" x="52" y="54" text-anchor="middle">RealSense</text>
+            <rect class="box r" x="6" y="116" width="92" height="44" rx="8"/><text x="52" y="136" text-anchor="middle">Simulator</text><text class="sub" x="52" y="150" text-anchor="middle">60 stairs</text>
+            <rect class="box" x="124" y="68" width="88" height="44" rx="8"/><text x="168" y="88" text-anchor="middle">ROS 2</text><text class="sub" x="168" y="102" text-anchor="middle">point clouds</text>
+            <rect class="box" x="236" y="68" width="88" height="44" rx="8"/><text x="280" y="88" text-anchor="middle">PCL</text><text class="sub" x="280" y="102" text-anchor="middle">stair_det</text>
+            <rect class="box r" x="348" y="68" width="86" height="44" rx="8"/><text x="391" y="88" text-anchor="middle">Report</text><text class="sub" x="391" y="102" text-anchor="middle">compliance</text>
+            <path class="line" d="M98 46 L122 80"/><path class="line" d="M98 134 L122 100"/>
+            <path class="line" d="M212 90 H234"/><path class="line" d="M324 90 H346"/>
+            <text class="sub" x="280" y="150" text-anchor="middle">Docker Compose · MySQL</text>
+          </svg>
+        </div>
+        <div class="work-body">
+          <span class="tag">Robotics · ROS 2 · MSc thesis</span>
+          <h3>Accessibility inspection with Boston Dynamics Spot</h3>
+          <p>A ROS&nbsp;2 system that checks staircases against Italian accessibility regulations, with a parametric simulator and an honest measurement of the sim-to-real gap.</p>
+          <div class="badges"><span class="badge">ROS 2</span><span class="badge">Spot</span><span class="badge">Gazebo</span><span class="badge">PCL</span><span class="badge">RealSense</span><span class="badge">Docker</span></div>
+          <a class="more" href="work/spot-accessibility.html">Read case study →</a>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="card work-card" data-lane="cloud">
+        <div class="work-visual">
+          <svg class="diagram" viewBox="0 0 440 180" role="img" aria-label="Event-driven architecture: e-commerce platforms to API Gateway and Lambda to SNS/SQS to POS, inventory and reporting services">
+            <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+            <rect class="box" x="6" y="68" width="96" height="44" rx="8"/><text x="54" y="88" text-anchor="middle">E-commerce</text><text class="sub" x="54" y="102" text-anchor="middle">platforms</text>
+            <rect class="box a" x="128" y="68" width="92" height="44" rx="8"/><text x="174" y="88" text-anchor="middle">API GW</text><text class="sub" x="174" y="102" text-anchor="middle">Lambda · NestJS</text>
+            <rect class="box a" x="246" y="68" width="76" height="44" rx="8"/><text x="284" y="88" text-anchor="middle">SNS</text><text class="sub" x="284" y="102" text-anchor="middle">→ SQS</text>
+            <rect class="box" x="348" y="10" width="86" height="40" rx="8"/><text x="391" y="34" text-anchor="middle">POS</text>
+            <rect class="box" x="348" y="70" width="86" height="40" rx="8"/><text x="391" y="94" text-anchor="middle">Inventory</text>
+            <rect class="box" x="348" y="130" width="86" height="40" rx="8"/><text x="391" y="154" text-anchor="middle">Reporting</text>
+            <path class="line" d="M102 90 H126"/><path class="line" d="M220 90 H244"/>
+            <path class="line" d="M322 80 L346 32"/><path class="line" d="M322 90 H346"/><path class="line" d="M322 100 L346 148"/>
+          </svg>
+        </div>
+        <div class="work-body">
+          <span class="tag">Backend · AWS · Retail SaaS</span>
+          <h3>Event-driven e-commerce integrations on serverless AWS</h3>
+          <p>Connected third-party e-commerce platforms to POS, inventory, stock control and reporting for a retail SaaS, with Lambda, SNS/SQS, an OAuth 2.0 server and Cube.js analytics.</p>
+          <div class="badges"><span class="badge">NestJS</span><span class="badge">Lambda</span><span class="badge">SNS/SQS</span><span class="badge">DynamoDB</span><span class="badge">Cognito</span><span class="badge">Datadog</span></div>
+          <a class="more" href="work/ecommerce-integrations.html">Read case study →</a>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="card work-card" data-lane="both">
+        <div class="work-visual">
+          <svg class="diagram" viewBox="0 0 440 180" role="img" aria-label="Full stack: Angular frontend to NestJS API to MySQL, deployed on Azure through GitHub Actions">
+            <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+            <rect class="box" x="6" y="40" width="428" height="100" rx="12" stroke-dasharray="5 5"/>
+            <text class="sub" x="20" y="58">Azure</text>
+            <rect class="box a" x="30" y="72" width="100" height="44" rx="8"/><text x="80" y="98" text-anchor="middle">Angular</text>
+            <rect class="box a" x="170" y="72" width="100" height="44" rx="8"/><text x="220" y="98" text-anchor="middle">NestJS API</text>
+            <rect class="box a" x="310" y="72" width="100" height="44" rx="8"/><text x="360" y="98" text-anchor="middle">MySQL</text>
+            <path class="line" d="M130 94 H168"/><path class="line" d="M270 94 H308"/>
+            <text class="sub" x="220" y="22" text-anchor="middle">GitHub Actions CI/CD ↓</text>
+            <text class="sub" x="220" y="166" text-anchor="middle">+ real-time external data integrations</text>
+          </svg>
+        </div>
+        <div class="work-body">
+          <span class="tag">Full stack · Azure · Co-founder</span>
+          <h3>Humrahe: a product I co-founded and built end to end</h3>
+          <p>Designed, built and run the whole system: Angular, NestJS and MySQL on Azure, with automated CI/CD and real-time external data integrations.</p>
+          <div class="badges"><span class="badge">Angular</span><span class="badge">NestJS</span><span class="badge">MySQL</span><span class="badge">Azure</span><span class="badge">GitHub Actions</span></div>
+          <a class="more" href="work/humrahe.html">Read case study →</a>
+        </div>
+      </article>
+    </div>
+
+    <h3 style="margin-top:48px" class="muted mono">// more projects</h3>
+    <div class="mini-list">
+      <div class="card mini">
+        <span class="award">★ Best Capstone Award · 2 IEEE papers</span>
+        <h3>Autonomous disaster-response drones</h3>
+        <p>ROS UAV exploration with SLAM, frontier exploration that prioritises finding people, and YOLOv3 human detection.</p>
+      </div>
+      <div class="card mini">
+        <h3><a href="https://github.com/mehhdiii/ERL-assignment2-ROS-PLANNING-AND-SLAM">Navigation with task planning ↗</a></h3>
+        <p>ROS 2 robot combining PlanSys2 (PDDL), Nav2, SLAM Toolbox and ArUco perception, fully Dockerized.</p>
+      </div>
+      <div class="card mini">
+        <h3><a href="https://github.com/mehhdiii/gaussian-splatting-comparison-report/blob/main/report.pdf">Benchmarking 3D Gaussian Splatting ↗</a></h3>
+        <p>Six implementations compared on Tanks &amp; Temples across two GPUs (PSNR / SSIM / LPIPS).</p>
+      </div>
+      <div class="card mini">
+        <h3><a href="https://github.com/mehhdiii/surface-classification-using-imu-data">Surface classification from IMU data ↗</a></h3>
+        <p>ML pipeline on non-linear, imbalanced sensor data, comparing LGBM, KNN, gradient boosting and random forests.</p>
+      </div>
+      <div class="card mini">
+        <h3><a href="https://www.mathworks.com/matlabcentral/fileexchange/97417-extended-kalman-filter">Extended Kalman Filter toolbox ↗</a></h3>
+        <p>EKF for object tracking, packaged and published on MathWorks File Exchange.</p>
+      </div>
+      <div class="card mini">
+        <h3>Micro-frontend migration</h3>
+        <p>Led porting a WebAssembly (C/C++) / JS industrial GUI to a micro-frontend architecture.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="container">
+    <span class="eyebrow">Services</span>
+    <h2>What I can build for you</h2>
+    <p class="section-intro">Fixed-scope milestones, clear handover, no black boxes. Every project ships with documentation and a reproducible Docker setup.</p>
+
+    <div class="grid grid-3">
+      <article class="card" data-lane="cloud">
+        <span class="tag">Backend</span>
+        <h3>Backend &amp; API development</h3>
+        <p class="muted">Robust, well-tested services your team can own after I leave.</p>
+        <ul>
+          <li>REST APIs &amp; microservices in NestJS, C#/.NET and Flask</li>
+          <li>PostgreSQL, TimescaleDB, MySQL, MongoDB, DynamoDB</li>
+          <li>OAuth 2.0, Cognito, feature flags</li>
+          <li>DDD, TDD with Jest, monorepos</li>
+        </ul>
+        <p class="fit"><b>Good fit if</b> you need a new service, a legacy one untangled, or a third-party integration that actually works.</p>
+      </article>
+
+      <article class="card" data-lane="cloud">
+        <span class="tag">Cloud</span>
+        <h3>Cloud &amp; DevOps</h3>
+        <p class="muted">From "it runs on my laptop" to monitored, repeatable deployments.</p>
+        <ul>
+          <li>AWS: Lambda, API Gateway, S3, CloudFront, SQS/SNS, DynamoDB</li>
+          <li>Azure infrastructure, CI/CD with GitHub Actions</li>
+          <li>Docker, Kubernetes, Helm, minikube dev setups</li>
+          <li>Grafana, Prometheus, Datadog, CloudWatch</li>
+        </ul>
+        <p class="fit"><b>Good fit if</b> you deploy by hand, your environments drift, or nobody can tell you what's happening in production.</p>
+      </article>
+
+      <article class="card" data-lane="cloud">
+        <span class="tag">Data</span>
+        <h3>Event-driven &amp; real-time systems</h3>
+        <p class="muted">Pipelines that keep up with your data and don't lose messages.</p>
+        <ul>
+          <li>RabbitMQ and SQS/SNS consumers with delivery guarantees</li>
+          <li>Time-series storage and live dashboards</li>
+          <li>Microservice and micro-frontend architectures</li>
+        </ul>
+        <p class="fit"><b>Good fit if</b> you ingest sensor, machine or transaction data and need it reliable and visible in real time.</p>
+      </article>
+
+      <article class="card" data-lane="robotics">
+        <span class="tag">Robotics</span>
+        <h3>ROS 2 &amp; robotics software</h3>
+        <p class="muted">Research-grade robotics, delivered with production-grade engineering.</p>
+        <ul>
+          <li>ROS 2 nodes, action servers, launch systems (C++/Python)</li>
+          <li>Nav2, SLAM Toolbox, PlanSys2 task planning</li>
+          <li>RealSense, point clouds (PCL), ArUco, YOLO</li>
+          <li>Gazebo; Jetson, TurtleBot, Spot, PX4/ArduPilot</li>
+          <li>Kalman / EKF / UKF, RRT and Dubins planning</li>
+        </ul>
+        <p class="fit"><b>Good fit if</b> your robot prototype needs software that works off the lab bench, or your simulation needs to match reality.</p>
+      </article>
+
+      <article class="card" data-lane="both" style="grid-column: span 1">
+        <span class="tag">Robotics × Cloud</span>
+        <h3>Where both meet</h3>
+        <p class="muted">Most robotics engineers stop at the robot. Most backend engineers have never touched one. I do both.</p>
+        <ul>
+          <li>Fleet and telemetry backends for robots and machines</li>
+          <li>Dockerized ROS 2 stacks and CI for robotics teams</li>
+          <li>Pipelines from robot sensors to databases, dashboards and ML</li>
+        </ul>
+        <p class="fit"><b>Good fit if</b> your robots produce data nobody can see, or your robotics team keeps fighting its own infrastructure.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PACKAGES ================= -->
+<section id="packages">
+  <div class="container">
+    <span class="eyebrow">Fixed-price packages</span>
+    <h2>Clear scope, clear price</h2>
+    <p class="section-intro">No surprise invoices. Not sure which fits? Start with a discovery review — its fee is credited if we go ahead.</p>
+
+    <div class="banner"><span aria-hidden="true">🚀</span><span><b>Founding-client offer:</b> my first 3 clients get 20% off any fixed-price package in exchange for an honest testimonial.</span></div>
+
+    <div class="grid grid-3">
+      <article class="card pkg featured" data-lane="both">
+        <span class="tag">Start here</span>
+        <h3>Discovery &amp; architecture review</h3>
+        <div class="price">€400 <small>from</small></div>
+        <p>60-minute deep dive plus a written report with an architecture diagram, risks and a scoped plan. Credited if you go ahead.</p>
+        <a class="btn btn-primary" href="#contact">Book a review</a>
+      </article>
+      <article class="card pkg" data-lane="cloud">
+        <span class="tag">Cloud</span>
+        <h3>Dockerize &amp; deploy</h3>
+        <div class="price">€1,500 <small>from</small></div>
+        <p>Docker / Compose setup, CI/CD with GitHub Actions, deployment to AWS or Azure, and handover docs.</p>
+        <a class="btn" href="#contact">Get a quote</a>
+      </article>
+      <article class="card pkg" data-lane="cloud">
+        <span class="tag">Cloud</span>
+        <h3>Observability setup</h3>
+        <div class="price">€1,200 <small>from</small></div>
+        <p>Grafana + Prometheus or Datadog dashboards, alerts on what matters, and a runbook.</p>
+        <a class="btn" href="#contact">Get a quote</a>
+      </article>
+      <article class="card pkg" data-lane="cloud">
+        <span class="tag">Cloud</span>
+        <h3>Kubernetes / Helm migration</h3>
+        <div class="price">€3,000 <small>from</small></div>
+        <p>Helm charts, manifests, a staging environment, a rollout plan and a walkthrough for your team.</p>
+        <a class="btn" href="#contact">Get a quote</a>
+      </article>
+      <article class="card pkg" data-lane="cloud">
+        <span class="tag">Backend</span>
+        <h3>Event-driven integration</h3>
+        <div class="price">€2,500 <small>from</small></div>
+        <p>A RabbitMQ / SQS connector or third-party API integration (POS, ERP, e-commerce) with retries, delivery guarantees and tests.</p>
+        <a class="btn" href="#contact">Get a quote</a>
+      </article>
+      <article class="card pkg" data-lane="robotics">
+        <span class="tag">Robotics</span>
+        <h3>Containerize your ROS 2 stack</h3>
+        <div class="price">€1,500 <small>from</small></div>
+        <p>Dockerized ROS 2 workspace, Jetson / RealSense setup, DDS networking config, reproducible launch files and docs.</p>
+        <a class="btn" href="#contact">Get a quote</a>
+      </article>
+      <article class="card pkg" data-lane="robotics">
+        <span class="tag">Robotics</span>
+        <h3>ROS 2 sim-to-robot sprint</h3>
+        <div class="price">€3,000 <small>from</small></div>
+        <p>Gazebo simulation, Nav2 / SLAM integration and deployment on your hardware, with a measured sim-vs-real report.</p>
+        <a class="btn" href="#contact">Get a quote</a>
+      </article>
+      <article class="card pkg wide" data-lane="both">
+        <h3>Something else, or ongoing help?</h3>
+        <p>I also work on day rates and monthly retainers for longer engagements.</p>
+        <a class="btn" href="#contact">Ask for a quote</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process">
+  <div class="container">
+    <span class="eyebrow">Process</span>
+    <h2>How a project with me runs</h2>
+    <ol class="steps">
+      <li><b>Discovery call</b><p>Free, 20 minutes. You explain the problem; I ask the awkward questions early.</p></li>
+      <li><b>Scope &amp; fixed quote</b><p>Deliverables, milestones and price in writing, before any code.</p></li>
+      <li><b>Build in milestones</b><p>Weekly updates, working demos, code in your repo from day one.</p></li>
+      <li><b>Handover</b><p>Docs, Docker setup and a walkthrough so your team owns it.</p></li>
+      <li><b>Support</b><p>Two weeks of bug fixes included after delivery.</p></li>
+    </ol>
+    <p class="muted" style="margin-top:22px">Fixed-price packages · day rate · monthly retainer. <b style="color:var(--text)">Currently taking 1–2 projects for Q1 2027.</b></p>
+  </div>
+</section>
+
+<!-- ================= PUBLICATIONS ================= -->
+<section id="publications">
+  <div class="container">
+    <span class="eyebrow">Research</span>
+    <h2>Publications</h2>
+    <div class="pub">
+      <b><a href="https://ieeexplore.ieee.org/document/10011693">Frontier Exploration for Disaster Management UAVs ↗</a></b>
+      <span>K. G. Alamdar, <b>M. R. Khorasani</b>, S. M. A. Rizvi, R. M. Ahmed, J. A. Memon — IEEE International Conference on Robotics and Biomimetics (ROBIO), 2022</span>
+    </div>
+    <div class="pub">
+      <b><a href="https://ieeexplore.ieee.org/document/9953174">Human Detection and Localization in Indoor Disaster Environments Using UAVs ↗</a></b>
+      <span>S. M. A. Rizvi, R. M. Ahmed, K. G. Alamdar, <b>M. R. Khorasani</b>, J. A. Memon — International Conference on Robotics and Computer Vision (ICRCV), 2022</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="container">
+    <span class="eyebrow">About</span>
+    <h2>Hi, I'm Mehdi.</h2>
+    <div class="about-grid">
+      <div>
+        <p>I'm a software engineer based in <strong>Genoa, Italy</strong>.</p>
+        <p>I started in electrical engineering at Habib University in Karachi, where my capstone on autonomous disaster-response drones won the <strong>Best Capstone Award</strong> and became two IEEE papers. Since then I've spent <strong>four years building production software</strong>: retail SaaS on AWS in Saudi Arabia, enterprise energy systems for clients in Germany and Italy, and a product of my own as a co-founder.</p>
+        <p>Along the way I did an <strong>MSc in Robotics Engineering</strong> at the University of Genoa on a full scholarship, teaching a Boston Dynamics Spot to inspect staircases for accessibility compliance.</p>
+        <p>That mix is the point. I'm comfortable in a Kubernetes cluster and next to a robot, and I care about the same things in both: systems that are clear, tested and easy for the next person to own.</p>
+        <p>Outside work: always up for a philosophy discussion over tea, and always looking for book recommendations.</p>
+      </div>
+      <ul class="facts">
+        <li><span>MSc Robotics Engineering</span>University of Genoa · 2023–2025 · full scholarship</li>
+        <li><span>BSc Electrical Engineering</span>Habib University · 2018–2022 · full scholarship</li>
+        <li><span>Honours</span>Best Capstone Award in ECE · Dean's Honour List 2021 &amp; 2022</li>
+        <li><span>Based in</span>Genoa, Italy — working remotely across Europe and beyond</li>
+      </ul>
+    </div>
+
+    <h3 style="margin-top:56px" class="muted mono">// toolbox</h3>
+    <div class="skills">
+      <div class="card"><h3>Languages</h3><div class="badges"><span class="badge">TypeScript</span><span class="badge">Python</span><span class="badge">C#</span><span class="badge">C++</span><span class="badge">SQL</span><span class="badge">MATLAB</span><span class="badge">Bash</span></div></div>
+      <div class="card"><h3>Backend &amp; data</h3><div class="badges"><span class="badge">NestJS</span><span class="badge">.NET</span><span class="badge">Flask</span><span class="badge">TypeORM</span><span class="badge">OData</span><span class="badge">PostgreSQL</span><span class="badge">TimescaleDB</span><span class="badge">MySQL</span><span class="badge">MongoDB</span><span class="badge">DynamoDB</span><span class="badge">Cube.js</span></div></div>
+      <div class="card"><h3>Cloud &amp; DevOps</h3><div class="badges"><span class="badge">AWS</span><span class="badge">Azure</span><span class="badge">Docker</span><span class="badge">Kubernetes</span><span class="badge">Helm</span><span class="badge">GitHub Actions</span><span class="badge">Linux</span></div></div>
+      <div class="card"><h3>Messaging &amp; observability</h3><div class="badges"><span class="badge">RabbitMQ</span><span class="badge">SQS</span><span class="badge">SNS</span><span class="badge">Grafana</span><span class="badge">Prometheus</span><span class="badge">Datadog</span><span class="badge">CloudWatch</span></div></div>
+      <div class="card"><h3>Robotics</h3><div class="badges"><span class="badge">ROS / ROS 2</span><span class="badge">Nav2</span><span class="badge">SLAM</span><span class="badge">Gazebo</span><span class="badge">PX4</span><span class="badge">ArduPilot</span><span class="badge">Spot</span><span class="badge">Franka Panda</span><span class="badge">Jetson</span><span class="badge">RealSense</span></div></div>
+      <div class="card"><h3>Perception &amp; ML</h3><div class="badges"><span class="badge">OpenCV</span><span class="badge">PCL</span><span class="badge">PyTorch</span><span class="badge">TensorFlow</span><span class="badge">scikit-learn</span><span class="badge">YOLO</span><span class="badge">3D Gaussian Splatting</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="cta">
+  <div class="container">
+    <span class="eyebrow">Contact</span>
+    <h2>Have a backend, cloud or robotics problem?</h2>
+    <p class="section-intro">Tell me what you're building. I'll reply within 24 hours with honest feedback on whether I'm the right fit — and if I'm not, who might be.</p>
+    <div class="btn-row">
+      <!-- TODO: replace href with your Calendly link -->
+      <a class="btn btn-primary" href="https://calendly.com/YOUR-LINK" target="_blank" rel="noopener">Book a 20-min call</a>
+      <a class="btn" href="https://www.linkedin.com/in/mehdi-khorasani/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+    </div>
+
+    <!-- TODO: create a free form at formspree.io and replace YOUR_FORM_ID -->
+    <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <div class="row">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <label>What are you building?<textarea name="message" required></textarea></label>
+      <div class="row">
+        <label>Budget
+          <select name="budget">
+            <option>&lt; €2k</option><option>€2–5k</option><option>€5–15k</option><option>€15k+</option><option>Not sure yet</option>
+          </select>
+        </label>
+        <label>Timeline
+          <select name="timeline">
+            <option>ASAP</option><option>Within a month</option><option>1–3 months</option><option>Just exploring</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn btn-primary" type="submit">Send message</button>
+      <p class="form-note">Your details are only used to reply to you.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span>Mehdi Raza Khorasani · Genoa, Italy · © <span data-year>2026</span></span>
+    <nav aria-label="Social">
+      <a href="https://github.com/mehhdiii">GitHub</a>
+      <a href="https://www.linkedin.com/in/mehdi-khorasani/">LinkedIn</a>
+      <!-- TODO: add Upwork / Contra profile -->
+    </nav>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
