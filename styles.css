@@ -258,3 +258,9 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .case-cta { margin-top: 32px; padding: 22px 24px; border-radius: var(--radius); border: 1px dashed var(--accent); }
 .case-cta h3 { margin: 0 0 6px; }
 .case-cta p { margin: 0 0 14px; color: var(--muted); }
+
+/* discounted package prices */
+.pkg .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.pkg .price s { color: var(--muted); font-size: 1rem; font-weight: 500; text-decoration-thickness: 2px; }
+.pkg .price .now { color: var(--accent); }
+.pkg .price .off { font-size: .72rem; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 8px; align-self: center; }
