@@ -118,6 +118,31 @@ grafana              1/1   Running   <span class="c">✓</span>
         </div>
       </article>
 
+      <!-- 1b -->
+      <article class="card work-card" data-lane="cloud">
+        <div class="work-visual">
+          <svg class="diagram" viewBox="0 0 440 180" role="img" aria-label="Architecture: batteries, PV and generators connect through IEC protocol gateways and an event bus to a multi-tenant .NET platform with a per-tenant dashboard">
+            <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+            <rect class="box" x="6" y="20" width="84" height="40" rx="8"/><text x="48" y="44" text-anchor="middle">Batteries</text>
+            <rect class="box" x="6" y="70" width="84" height="40" rx="8"/><text x="48" y="94" text-anchor="middle">PV</text>
+            <rect class="box" x="6" y="120" width="84" height="40" rx="8"/><text x="48" y="144" text-anchor="middle">Generators</text>
+            <rect class="box a" x="116" y="68" width="92" height="44" rx="8"/><text x="162" y="88" text-anchor="middle">IEC gateways</text><text class="sub" x="162" y="102" text-anchor="middle">61850 · 104</text>
+            <rect class="box a" x="234" y="68" width="88" height="44" rx="8"/><text x="278" y="88" text-anchor="middle">.NET API</text><text class="sub" x="278" y="102" text-anchor="middle">events · RLS</text>
+            <rect class="box a" x="346" y="68" width="88" height="44" rx="8"/><text x="390" y="88" text-anchor="middle">Dashboard</text><text class="sub" x="390" y="102" text-anchor="middle">per tenant</text>
+            <path class="line" d="M90 40 L114 80"/><path class="line" d="M90 90 H114"/><path class="line" d="M90 140 L114 100"/>
+            <path class="line" d="M208 90 H232"/><path class="line" d="M322 90 H344"/>
+            <text class="sub" x="278" y="150" text-anchor="middle">PostgreSQL · TimescaleDB · ActiveMQ</text>
+          </svg>
+        </div>
+        <div class="work-body">
+          <span class="tag">Backend · Energy · Multi-tenant</span>
+          <h3>A multi-tenant virtual power plant platform</h3>
+          <p><b>The problem:</b> an energy aggregator's prototype for pooling batteries, PV and generators into a grid-balancing "virtual power plant" was single-tenant and fragile. <b>Delivered:</b> database-level tenant isolation, an event-driven .NET API, IEC 61850 / 104 protocol gateways with simulators, and a live SCADA-style dashboard.</p>
+          <div class="badges"><span class="badge">.NET</span><span class="badge">PostgreSQL RLS</span><span class="badge">TimescaleDB</span><span class="badge">ActiveMQ</span><span class="badge">React</span><span class="badge">IEC 61850</span></div>
+          <a class="more" href="work/virtual-power-plant.html">Read case study →</a>
+        </div>
+      </article>
+
       <!-- 2 -->
       <article class="card work-card" data-lane="robotics">
         <div class="work-visual">
@@ -238,6 +263,7 @@ grafana              1/1   Running   <span class="c">✓</span>
           <li>REST APIs &amp; microservices in NestJS, C#/.NET and Flask</li>
           <li>PostgreSQL, TimescaleDB, MySQL, MongoDB, DynamoDB</li>
           <li>OAuth 2.0, Cognito, feature flags</li>
+          <li>Multi-tenant SaaS with PostgreSQL row-level security</li>
           <li>DDD, TDD with Jest, monorepos</li>
         </ul>
         <p class="fit"><b>Good fit if</b> you need a new service, a legacy one untangled, or a third-party integration that actually works.</p>
@@ -263,6 +289,7 @@ grafana              1/1   Running   <span class="c">✓</span>
         <ul>
           <li>RabbitMQ and SQS/SNS consumers with delivery guarantees</li>
           <li>Time-series storage and live dashboards</li>
+          <li>Industrial protocols: IEC 61850, IEC 60870-5-104</li>
           <li>Microservice and micro-frontend architectures</li>
         </ul>
         <p class="fit"><b>Good fit if</b> you ingest sensor, machine or transaction data and need it reliable and visible in real time.</p>
@@ -446,7 +473,7 @@ grafana              1/1   Running   <span class="c">✓</span>
       <div class="card"><h3>Languages</h3><div class="badges"><span class="badge">TypeScript</span><span class="badge">Python</span><span class="badge">C#</span><span class="badge">C++</span><span class="badge">SQL</span><span class="badge">MATLAB</span><span class="badge">Bash</span></div></div>
       <div class="card"><h3>Backend &amp; data</h3><div class="badges"><span class="badge">NestJS</span><span class="badge">.NET</span><span class="badge">Flask</span><span class="badge">TypeORM</span><span class="badge">OData</span><span class="badge">PostgreSQL</span><span class="badge">TimescaleDB</span><span class="badge">MySQL</span><span class="badge">MongoDB</span><span class="badge">DynamoDB</span><span class="badge">Cube.js</span></div></div>
       <div class="card"><h3>Cloud &amp; DevOps</h3><div class="badges"><span class="badge">AWS</span><span class="badge">Azure</span><span class="badge">Docker</span><span class="badge">Kubernetes</span><span class="badge">Helm</span><span class="badge">GitHub Actions</span><span class="badge">Linux</span></div></div>
-      <div class="card"><h3>Messaging &amp; observability</h3><div class="badges"><span class="badge">RabbitMQ</span><span class="badge">SQS</span><span class="badge">SNS</span><span class="badge">Grafana</span><span class="badge">Prometheus</span><span class="badge">Datadog</span><span class="badge">CloudWatch</span></div></div>
+      <div class="card"><h3>Messaging &amp; observability</h3><div class="badges"><span class="badge">RabbitMQ</span><span class="badge">ActiveMQ</span><span class="badge">SQS</span><span class="badge">SNS</span><span class="badge">Grafana</span><span class="badge">Prometheus</span><span class="badge">Datadog</span><span class="badge">CloudWatch</span></div></div>
       <div class="card"><h3>Robotics</h3><div class="badges"><span class="badge">ROS / ROS 2</span><span class="badge">Nav2</span><span class="badge">SLAM</span><span class="badge">Gazebo</span><span class="badge">PX4</span><span class="badge">ArduPilot</span><span class="badge">Spot</span><span class="badge">Franka Panda</span><span class="badge">Jetson</span><span class="badge">RealSense</span></div></div>
       <div class="card"><h3>Perception &amp; ML</h3><div class="badges"><span class="badge">OpenCV</span><span class="badge">PCL</span><span class="badge">PyTorch</span><span class="badge">TensorFlow</span><span class="badge">scikit-learn</span><span class="badge">YOLO</span><span class="badge">3D Gaussian Splatting</span></div></div>
     </div>
@@ -485,7 +512,7 @@ grafana              1/1   Running   <span class="c">✓</span>
       </details>
       <details>
         <summary>Which clouds and stacks do you work with?</summary>
-        <p>AWS and Azure; Docker, Kubernetes and Helm; NestJS/TypeScript, C#/.NET and Python; PostgreSQL/TimescaleDB, MySQL, MongoDB and DynamoDB; RabbitMQ and SQS/SNS; ROS 2 with Nav2, PCL and Gazebo. If your stack is different, ask. I'll tell you honestly if I'm not the right fit.</p>
+        <p>AWS and Azure; Docker, Kubernetes and Helm; NestJS/TypeScript, C#/.NET and Python; PostgreSQL/TimescaleDB, MySQL, MongoDB and DynamoDB; RabbitMQ, ActiveMQ and SQS/SNS; IEC 61850 and IEC 60870-5-104; ROS 2 with Nav2, PCL and Gazebo. If your stack is different, ask. I'll tell you honestly if I'm not the right fit.</p>
       </details>
       <details>
         <summary>What time zones do you work in?</summary>
