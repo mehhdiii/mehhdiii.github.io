@@ -289,3 +289,5 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .next-steps li b { display: block; color: var(--text); margin-bottom: 2px; }
 .next-steps li b::before { content: counter(n) ". "; color: var(--accent); font-family: var(--mono); }
 @media (min-width: 900px) { .assurances { grid-template-columns: repeat(5, 1fr); } }
+.pkg .guarantee { font-size: .85rem; border-left: 3px solid var(--accent); padding: 4px 0 4px 10px; border-radius: 0; }
+.pkg .guarantee b { color: var(--text); }
