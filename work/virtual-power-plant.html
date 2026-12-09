@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Virtual Power Plant Platform Case Study — Mehdi Khorasani</title>
-  <meta name="description" content="Case study: turning a single-tenant virtual power plant prototype into a multi-tenant, event-driven platform with .NET, PostgreSQL row-level security, TimescaleDB and IEC 61850 / IEC 60870-5-104 protocol gateways.">
+  <meta name="description" content="Case study: designing and building a virtual power plant platform from the first prototype to a multi-tenant, event-driven system with .NET, PostgreSQL row-level security, TimescaleDB and IEC 61850 / IEC 60870-5-104 protocol gateways.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0f14'/><text x='5' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%234fd1c5'>mk</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,10 +31,10 @@
     <a class="back" href="../index.html#work">← All work</a>
     <span class="eyebrow">Case study · Backend · Energy · Industrial protocols</span>
     <h1>A multi-tenant virtual power plant platform</h1>
-    <p class="lead">Taking a single-tenant prototype that pools batteries, PV plants and generators into one grid-balancing "virtual power plant", and making it multi-tenant, event-driven and ready to onboard real clients.</p>
+    <p class="lead">Designing and building the platform that pools batteries, PV plants and generators into one grid-balancing "virtual power plant": from the first prototype to a multi-tenant, event-driven system ready to onboard real clients.</p>
     <div class="case-meta">
       <div><span>Client</span>Energy-flexibility aggregator (Europe)</div>
-      <div><span>My role</span>Primary backend &amp; full-stack engineer</div>
+      <div><span>My role</span>Core backend &amp; full-stack engineer, prototype to platform</div>
       <div><span>Stack</span>.NET · PostgreSQL/TimescaleDB · RLS · ActiveMQ · React · IEC 61850 / 104</div>
     </div>
   </div>
@@ -67,31 +67,32 @@
     <div class="prose">
       <h2>Context</h2>
       <p>Grid operators pay aggregators to pool many small generation and storage assets into one "virtual power plant" that responds to frequency-regulation signals in real time. This platform is that aggregation layer. It talks to physical assets over industrial SCADA protocols, computes and dispatches regulation setpoints, and reports back to the grid operator and to the aggregator's own client operators. Each of those client operators needs an isolated view of its own fleet.</p>
-      <p>The starting point was a single-tenant proof of concept. My job was to turn it into a multi-tenant platform that real clients could be onboarded onto.</p>
+      <p>We built it from scratch in a small team. I worked on it from the very first prototype, including the overall architecture and the Docker Compose setup, and then led its evolution from a single-tenant prototype into a multi-tenant platform that real clients could be onboarded onto.</p>
 
       <h2>What I built</h2>
       <ul>
+        <li><strong>The architecture and containerised setup.</strong> Designed the service architecture (REST API, protocol gateways, dispatch and forecasting, database, dashboard) and the Docker Compose setup that runs the whole stack, from the first prototype onward.</li>
         <li><strong>Multi-tenant data architecture.</strong> PostgreSQL row-level security isolates every client's assets, telemetry, alarms and dispatch history at the database-connection level, so no query can forget a tenant filter. I also planned the move to EF Core migrations with the isolation model preserved.</li>
-        <li><strong>A ground-up REST API rework,</strong> scoped from a formal architecture review. It added full CRUD for every configuration entity, replacing an API that deleted and recreated records on every edit and broke references across services. It also added tenant management, alarm-history search and role-gated admin settings.</li>
+        <li><strong>A REST API rework for production,</strong> scoped from a formal architecture review. The prototype API recreated records on every edit, which was fine for a demo but broke references across services. The new API has full CRUD for every configuration entity. It also added tenant management, alarm-history search and role-gated admin settings.</li>
         <li><strong>Event-driven config propagation.</strong> Every change publishes a typed event, so protocol gateways, dispatch and forecasting reload automatically instead of needing a manual restart.</li>
         <li><strong>Protocol gateways for IEC 61850 and IEC 60870-5-104.</strong> Worker processes keep live connections to assets, detect and recover stale links, and enforce safe setpoint bounds before any command reaches hardware.</li>
         <li><strong>Simulators for both protocols</strong> and an isolated Docker stack, so the full pipeline can be tested end to end without field equipment.</li>
         <li><strong>A live operations dashboard</strong> in React/TypeScript. Several disconnected monitoring panels became one SCADA-style view of dispatch, alarms, telemetry and regulation-loop health per asset.</li>
         <li><strong>Performance and data-handling fixes:</strong> lightweight summary payloads instead of full arrays on every poll, automatic time-bucketing for long telemetry ranges, request de-duplication, and single indexed SQL queries in place of application-side grouping.</li>
         <li><strong>Admin tooling</strong> for configuring assets end to end, including bulk registration of many devices in one submission.</li>
-        <li><strong>Cleanup:</strong> removed obsolete subsystems, tables and thousands of lines of dead code.</li>
+        <li><strong>Cleanup:</strong> removed subsystems the prototype had outgrown, along with their tables and thousands of lines of dead code.</li>
       </ul>
 
       <h2>Result</h2>
-      <div class="result-box"><p>The configuration API went from a destructive, single-tenant prototype to a <b>CRUD-complete, event-driven, multi-tenant system</b> ready for client onboarding. Live-dashboard payloads shrank by <b>orders of magnitude</b> with no loss of the data operators actually use. Moving isolation into the database removed a <b>whole class of tenant-filtering bugs</b>. Any change can now be verified locally <b>in minutes</b>, without touching shared environments or real hardware.</p></div>
+      <div class="result-box"><p>Built <b>end to end, from first prototype</b> to a <b>CRUD-complete, event-driven, multi-tenant system</b> ready for client onboarding. Live-dashboard payloads shrank by <b>orders of magnitude</b> with no loss of the data operators actually use. Moving isolation into the database removed a <b>whole class of tenant-filtering bugs</b>. Any change can now be verified locally <b>in minutes</b>, without touching shared environments or real hardware.</p></div>
 
 
       <h2>What this means for your team</h2>
-      <p>If you're moving a prototype to production, adding multi-tenancy, or connecting software to industrial equipment, the risks are the same: data leaking between customers, changes that need restarts, and commands reaching hardware that shouldn't. I design those risks out at the architecture level, and build simulators so your team can test safely.</p>
+      <p>If you're building a platform like this from scratch, moving a prototype to production, adding multi-tenancy, or connecting software to industrial equipment, the risks are the same: data leaking between customers, changes that need restarts, and commands reaching hardware that shouldn't. I design those risks out at the architecture level, and build simulators so your team can test safely.</p>
 
       <div class="case-cta">
-        <h3>Turning a prototype into a platform?</h3>
-        <p>I can review your architecture, add multi-tenancy, or build the integration with your industrial or IoT devices, scoped and priced up front.</p>
+        <h3>Building a platform, or taking a prototype to production?</h3>
+        <p>I can design it from day one, review your architecture, add multi-tenancy, or build the integration with your industrial or IoT devices, scoped and priced up front.</p>
         <div class="btn-row"><a class="btn btn-primary" href="../index.html#contact">Talk about your project</a><a class="btn" href="../index.html#packages">Start with a discovery review →</a></div>
       </div>
 
