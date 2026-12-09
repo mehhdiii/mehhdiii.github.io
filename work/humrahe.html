@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Humrahe Case Study — Mehdi Khorasani</title>
-  <meta name="description" content="Case study: Humrahe, a product I co-founded and built end to end with Angular, NestJS and MySQL on Azure with GitHub Actions CI/CD.">
+  <title>Humrahe OTA Integration Case Study — Mehdi Khorasani</title>
+  <meta name="description" content="Case study: a channel-agnostic NestJS integration layer connecting Humrahe's private-guide tours to GetYourGuide and Viator, with 1.83M availability requests in 90 days, 99.99% without server errors and 113 ms median latency.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0f14'/><text x='5' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%234fd1c5'>mk</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,56 +29,100 @@
 <section class="case-hero">
   <div class="container">
     <a class="back" href="../index.html#work">← All work</a>
-    <span class="eyebrow">Case study · Full stack · Azure · Co-founder</span>
-    <h1>Humrahe: a product I co-founded and built end to end</h1>
-    <p class="lead">Owning a whole product, from architecture and code to infrastructure, deployment and technical strategy.</p>
+    <span class="eyebrow">Case study · Backend · Integrations · Co-founder</span>
+    <h1>Humrahe: one booking engine, two tour marketplaces</h1>
+    <p class="lead"><b>TL;DR:</b> I built the integration layer that sells Humrahe's private-guide tours on GetYourGuide and Viator, using one channel-agnostic core with thin per-marketplace adapters.<br>Over 90 days in production it served 1.83M availability requests, 99.99% of them without a server error, at a 113&nbsp;ms median.</p>
     <div class="case-meta">
-      <div><span>Company</span>Humrahe Limited (London, UK)</div>
-      <div><span>My role</span>Co-founder · technical lead</div>
-      <div><span>Stack</span>Angular · NestJS · MySQL · Azure · GitHub Actions</div>
+      <div><span>Company</span>Humrahe Limited (London, UK) · private-guide tours</div>
+      <div><span>My role</span>Co-founder · backend lead for the OTA layer</div>
+      <div><span>Stack</span>NestJS · TypeScript · TypeORM · MySQL · Azure</div>
     </div>
   </div>
 </section>
 
 <section class="case-body">
   <div class="container">
+    <div class="prose">
+      <h2>Context &amp; problem</h2>
+      <p>Humrahe sells private, guided tours. Most travellers book through online travel agencies (OTAs) such as GetYourGuide and Viator rather than directly. Each OTA expects the supplier to expose its own API: they call us for live availability, reservations, bookings, amendments and cancellations, and expect fast, correct answers. A wrong answer means a double-booked guide or a lost sale.</p>
+      <p>The first integration was GetYourGuide-only. Adding Viator by copying that service would have meant two booking engines drifting apart. The real problem was building a layer where adding a channel doesn't duplicate business logic.</p>
+
+      <h2>My role</h2>
+      <p>As co-founder, I owned the OTA integration layer end to end: architecture, implementation, testing, deployment on Azure, and production debugging.</p>
+
+      <h2>What I built</h2>
+      <ul>
+        <li><strong>GetYourGuide supplier API:</strong> availability, reserve, cancel-reservation, book, cancel-booking, push availability notifications, and an admin status override.</li>
+        <li><strong>Viator Supplier API v2:</strong> availability check, availability calendar, reserve, booking, amendment, and cancellation using Viator's rejection codes.</li>
+        <li><strong>Dynamic pricing:</strong> tiered per-person pricing by group size, set per city and per tour duration; flat pricing for group tours; and an infant-pricing pilot.</li>
+        <li><strong>Timezone-correct availability</strong> computed in each city's IANA timezone.</li>
+        <li><strong>Automated operations triggered by bookings:</strong> a broadcast to guides, standby emails, 24-hour and 2-hour reminders, auto-completion, and update and cancellation emails to the customer, the guide and the ops team.</li>
+        <li><strong>Security:</strong> Basic Auth (GetYourGuide) and API-key (Viator) guards using constant-time comparison, plus DTO validation on every request.</li>
+      </ul>
+    </div>
+
+    <h2 style="margin-top:44px">Architecture</h2>
     <figure class="figure">
-      <svg class="diagram" viewBox="0 0 760 240" role="img" aria-label="Architecture diagram: GitHub Actions runs tests and deploys to Azure; inside Azure, an Angular frontend calls a NestJS API backed by MySQL; the API integrates real-time external data sources.">
+      <svg class="diagram" viewBox="0 0 760 270" role="img" aria-label="Architecture: GetYourGuide and Viator call thin adapters, each with its own auth guard and pure mapper functions; both adapters use one channel-agnostic core service for availability, pricing and cancellation, backed by MySQL; bookings trigger cron-scheduled ops automation for guides, customers and ops; all hosted on Azure App Service with Application Insights.">
         <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-        <rect class="box" x="10" y="20" width="160" height="56" rx="10"/><text x="90" y="44" text-anchor="middle">GitHub Actions</text><text class="sub" x="90" y="61" text-anchor="middle">test · build · deploy</text>
-        <rect class="box" x="200" y="70" width="400" height="150" rx="14" stroke-dasharray="6 6"/><text class="sub" x="216" y="90">Azure</text>
-        <rect class="box a" x="220" y="120" width="110" height="56" rx="10"/><text x="275" y="152" text-anchor="middle">Angular</text>
-        <rect class="box a" x="350" y="120" width="110" height="56" rx="10"/><text x="405" y="152" text-anchor="middle">NestJS API</text>
-        <rect class="box a" x="480" y="120" width="100" height="56" rx="10"/><text x="530" y="152" text-anchor="middle">MySQL</text>
-        <rect class="box" x="630" y="120" width="120" height="56" rx="10"/><text x="690" y="144" text-anchor="middle">External</text><text class="sub" x="690" y="161" text-anchor="middle">real-time data</text>
-        <path class="line" d="M170 48 L250 48 L250 86"/>
-        <path class="line" d="M330 148 H348"/><path class="line" d="M460 148 H478"/>
-        <path class="line" d="M628 136 C 560 100, 470 100, 420 118"/>
+        <rect class="box" x="10" y="40" width="120" height="50" rx="10"/><text x="70" y="62" text-anchor="middle">GetYourGuide</text><text class="sub" x="70" y="78" text-anchor="middle">supplier API</text>
+        <rect class="box" x="10" y="150" width="120" height="50" rx="10"/><text x="70" y="172" text-anchor="middle">Viator</text><text class="sub" x="70" y="188" text-anchor="middle">supplier API v2</text>
+        <rect class="box" x="160" y="10" width="420" height="220" rx="14" stroke-dasharray="6 6"/><text class="sub" x="176" y="30">NestJS on Azure App Service · Application Insights</text>
+        <rect class="box a" x="180" y="40" width="130" height="50" rx="10"/><text x="245" y="62" text-anchor="middle">GYG adapter</text><text class="sub" x="245" y="78" text-anchor="middle">Basic Auth · mappers</text>
+        <rect class="box a" x="180" y="150" width="130" height="50" rx="10"/><text x="245" y="172" text-anchor="middle">Viator adapter</text><text class="sub" x="245" y="188" text-anchor="middle">API key · mappers</text>
+        <rect class="box a" x="350" y="88" width="150" height="64" rx="10"/><text x="425" y="110" text-anchor="middle">Core booking service</text><text class="sub" x="425" y="126" text-anchor="middle">availability · pricing</text><text class="sub" x="425" y="140" text-anchor="middle">cancellation · Luxon tz</text>
+        <rect class="box" x="610" y="40" width="140" height="50" rx="10"/><text x="680" y="62" text-anchor="middle">MySQL</text><text class="sub" x="680" y="78" text-anchor="middle">TypeORM · unique idx</text>
+        <rect class="box" x="610" y="150" width="140" height="50" rx="10"/><text x="680" y="172" text-anchor="middle">Ops automation</text><text class="sub" x="680" y="188" text-anchor="middle">cron · emails · guides</text>
+        <path class="line" d="M130 65 H178"/><path class="line" d="M130 175 H178"/>
+        <path class="line" d="M310 65 L348 105"/><path class="line" d="M310 175 L348 135"/>
+        <path class="line" d="M500 110 L608 68"/><path class="line" d="M500 130 L608 172"/>
+        <text class="sub" x="380" y="258" text-anchor="middle">Adding a channel = a new adapter + mappers; booking logic is never duplicated</text>
       </svg>
-      <figcaption>fig. 1: system overview (simplified)</figcaption>
+      <figcaption>fig. 1: integration architecture (simplified)</figcaption>
     </figure>
 
     <div class="prose">
-      <h2>What I built</h2>
+      <p>I refactored the GetYourGuide-only service into a <b>channel-agnostic core</b> that owns availability, pricing and cancellation rules, with <b>thin per-OTA adapters</b> in front of it. Each adapter handles its own auth and request shape. Translation between OTA payloads and the domain model lives in <b>pure mapper functions</b> that are trivial to unit-test. As a result, Viator was added as a new adapter and a set of mappers, without duplicating any booking logic.</p>
+
+      <h2>Key challenges &amp; how I solved them</h2>
+      <p><strong>Timezones that bite.</strong> Tours run in cities with different IANA timezones, so availability has to be correct across DST changes, half-hour offsets and time ranges that cross midnight. It also has to survive malformed "+" offsets in incoming requests. I computed everything in each city's own timezone with Luxon and pinned every one of these edge cases with tests.</p>
+      <p><strong>A production 5xx mystery.</strong> I traced <b>98% of production server errors</b> to a single cause: how TypeORM's upsert behaves on MySQL. I reproduced it on a real database rather than trusting mocks. Then I replaced it with an atomic insert-on-duplicate and added a unique index, so concurrent requests can't race each other into duplicates.</p>
+      <p><strong>Two contracts, one truth.</strong> GetYourGuide and Viator model reservations, amendments and cancellations differently, and Viator expects specific rejection codes. Keeping that difference in the adapters and mappers, and out of the core, is what kept the two channels consistent.</p>
+
+      <h2>Results</h2>
+      <p>Production figures over 90 days:</p>
+      <table class="metrics">
+        <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Availability requests served</td><td><b>1.83M</b> (~20k/day, peak 39k/day)</td></tr>
+          <tr><td>Requests without server errors</td><td><b>99.99%</b></td></tr>
+          <tr><td>Latency (median / p95)</td><td><b>113 ms / 224 ms</b></td></tr>
+          <tr><td>Reservations processed</td><td><b>1,638</b>, zero server errors</td></tr>
+          <tr><td>Booking confirmations</td><td><b>479</b>, zero server errors</td></tr>
+          <tr><td>Cancellations</td><td><b>227</b>, zero server errors</td></tr>
+          <tr><td>Reservation growth (Oct → Nov)</td><td><b>+31%</b> month over month</td></tr>
+          <tr><td>Test coverage</td><td><b>130+</b> unit tests across 7 suites</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Tech stack</h2>
+      <div class="badges"><span class="badge">NestJS</span><span class="badge">TypeScript</span><span class="badge">TypeORM</span><span class="badge">MySQL</span><span class="badge">Azure App Service</span><span class="badge">Application Insights</span><span class="badge">Luxon</span><span class="badge">Jest</span><span class="badge">Cron jobs</span><span class="badge">GetYourGuide API</span><span class="badge">Viator API v2</span></div>
+
+      <h2>What I'd do next</h2>
       <ul>
-        <li><strong>Full-stack architecture:</strong> Angular frontend, NestJS backend and MySQL database, designed to be modular as the product grows.</li>
-        <li><strong>Azure infrastructure</strong> with GitHub Actions CI/CD for automated testing and deployment.</li>
-        <li><strong>Integrations with real-time external data systems.</strong></li>
-        <li><strong>Technical strategy and delivery</strong> as co-founder, from first commit to production.</li>
+        <li><strong>Contract tests per OTA</strong> that replay recorded marketplace requests against the adapters, so API changes on either side are caught before deployment.</li>
+        <li><strong>Alerting on the numbers above:</strong> latency and error-rate thresholds in Application Insights, so a regression pages someone instead of waiting to be noticed.</li>
+        <li><strong>A third channel</strong> to prove the adapter pattern scales beyond two.</li>
+        <li><strong>A decision on the infant-pricing pilot</strong> based on its booking data: roll it out to all cities or retire it.</li>
       </ul>
 
-      <h2>Why it matters for you</h2>
-      <div class="result-box"><p>I know what it takes to own a product end to end, not just close tickets. When you hire me, I think about your deployment, your costs and the engineer who maintains it after me.</p></div>
-
       <div class="case-cta">
-        <h3>Building a product without an in-house team?</h3>
-        <p>I can take it from architecture to a deployed, monitored system, and hand it over cleanly when you hire.</p>
-        <div class="btn-row"><a class="btn btn-primary" href="../index.html#contact">Talk about your project</a><a class="btn" href="../index.html#packages">See the packages →</a></div>
+        <h3>Connecting your product to marketplaces or partner APIs?</h3>
+        <p>I can design the integration layer so each new channel is an adapter, not a rewrite, and make it fast, tested and observable in production.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="../index.html#contact">Talk about your project</a><a class="btn" href="../index.html#packages">See the event-driven integration package →</a></div>
       </div>
 
       <p style="margin-top:24px"><a href="https://www.humrahe.com/" target="_blank" rel="noopener">See the live product at humrahe.com ↗</a></p>
-
-      <div class="badges" style="margin-top:20px"><span class="badge">Angular</span><span class="badge">NestJS</span><span class="badge">MySQL</span><span class="badge">Azure</span><span class="badge">GitHub Actions</span></div>
 
       <div class="next-case">
         <a href="ecommerce-integrations.html">← E-commerce integrations</a>

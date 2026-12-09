@@ -291,3 +291,11 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 @media (min-width: 900px) { .assurances { grid-template-columns: repeat(5, 1fr); } }
 .pkg .guarantee { font-size: .85rem; border-left: 3px solid var(--accent); padding: 4px 0 4px 10px; border-radius: 0; }
 .pkg .guarantee b { color: var(--text); }
+
+/* case-study metrics table */
+.metrics { width: 100%; border-collapse: collapse; margin: 12px 0 8px; font-size: .95rem; }
+.metrics th, .metrics td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.metrics th { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.metrics td { color: var(--muted); }
+.metrics td b { color: var(--text); }
+.metrics tbody tr:hover { background: var(--surface); }

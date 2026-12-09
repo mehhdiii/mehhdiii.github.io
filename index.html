@@ -192,25 +192,28 @@ grafana              1/1   Running   <span class="c">✓</span>
       </article>
 
       <!-- 4 -->
-      <article class="card work-card" data-lane="both">
+      <article class="card work-card" data-lane="cloud">
         <div class="work-visual">
-          <svg class="diagram" viewBox="0 0 440 180" role="img" aria-label="Full stack: Angular frontend to NestJS API to MySQL, deployed on Azure through GitHub Actions">
+          <svg class="diagram" viewBox="0 0 440 180" role="img" aria-label="Architecture: GetYourGuide and Viator call thin adapters that share one channel-agnostic booking core backed by MySQL, which triggers ops automation">
             <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-            <rect class="box" x="6" y="40" width="428" height="100" rx="12" stroke-dasharray="5 5"/>
-            <text class="sub" x="20" y="58">Azure</text>
-            <rect class="box a" x="30" y="72" width="100" height="44" rx="8"/><text x="80" y="98" text-anchor="middle">Angular</text>
-            <rect class="box a" x="170" y="72" width="100" height="44" rx="8"/><text x="220" y="98" text-anchor="middle">NestJS API</text>
-            <rect class="box a" x="310" y="72" width="100" height="44" rx="8"/><text x="360" y="98" text-anchor="middle">MySQL</text>
-            <path class="line" d="M130 94 H168"/><path class="line" d="M270 94 H308"/>
-            <text class="sub" x="220" y="22" text-anchor="middle">GitHub Actions CI/CD ↓</text>
-            <text class="sub" x="220" y="166" text-anchor="middle">+ real-time external data integrations</text>
+            <rect class="box" x="6" y="30" width="92" height="40" rx="8"/><text x="52" y="54" text-anchor="middle">GetYourGuide</text>
+            <rect class="box" x="6" y="110" width="92" height="40" rx="8"/><text x="52" y="134" text-anchor="middle">Viator</text>
+            <rect class="box a" x="122" y="30" width="80" height="40" rx="8"/><text x="162" y="54" text-anchor="middle">adapter</text>
+            <rect class="box a" x="122" y="110" width="80" height="40" rx="8"/><text x="162" y="134" text-anchor="middle">adapter</text>
+            <rect class="box a" x="228" y="66" width="98" height="48" rx="8"/><text x="277" y="87" text-anchor="middle">Booking core</text><text class="sub" x="277" y="102" text-anchor="middle">avail · pricing</text>
+            <rect class="box" x="350" y="30" width="84" height="40" rx="8"/><text x="392" y="54" text-anchor="middle">MySQL</text>
+            <rect class="box" x="350" y="110" width="84" height="40" rx="8"/><text x="392" y="128" text-anchor="middle">Ops</text><text class="sub" x="392" y="142" text-anchor="middle">cron · emails</text>
+            <path class="line" d="M98 50 H120"/><path class="line" d="M98 130 H120"/>
+            <path class="line" d="M202 50 L226 80"/><path class="line" d="M202 130 L226 100"/>
+            <path class="line" d="M326 82 L348 56"/><path class="line" d="M326 98 L348 124"/>
+            <text class="sub" x="220" y="172" text-anchor="middle">NestJS · Azure · 1.83M requests / 90 days</text>
           </svg>
         </div>
         <div class="work-body">
-          <span class="tag">Full stack · Azure · Co-founder</span>
-          <h3>Humrahe: a product I co-founded and built end to end</h3>
-          <p><b>The problem:</b> take a product from idea to live with no in-house team. <b>Delivered:</b> the whole system, from architecture to Angular, NestJS and MySQL on Azure, with automated CI/CD and real-time data integrations.</p>
-          <div class="badges"><span class="badge">Angular</span><span class="badge">NestJS</span><span class="badge">MySQL</span><span class="badge">Azure</span><span class="badge">GitHub Actions</span></div>
+          <span class="tag">Backend · Integrations · Co-founder</span>
+          <h3>Humrahe: one booking engine, two tour marketplaces</h3>
+          <p><b>The problem:</b> sell private-guide tours on GetYourGuide and Viator without running two booking engines. <b>Delivered:</b> a channel-agnostic NestJS core with thin per-marketplace adapters. Over 90 days it served 1.83M availability requests, 99.99% without a server error, at a 113&nbsp;ms median.</p>
+          <div class="badges"><span class="badge">NestJS</span><span class="badge">TypeScript</span><span class="badge">TypeORM</span><span class="badge">MySQL</span><span class="badge">Azure</span><span class="badge">Jest</span></div>
           <a class="more" href="work/humrahe.html">Read case study →</a>
         </div>
       </article>
